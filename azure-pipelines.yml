@@ -1,11 +1,11 @@
 trigger: none
 
 pool:
-  vmImage: 'ubuntu-latest'
+  name: 'yamunaSelf'
   
 
 variables:
-  TF_WORKING_DIR: 'virtualMachine'
+  TF_WORKING_DIR: 'azureKeyVault'
   AZURE_ARM: 'yamunaARM'
 
 stages:
