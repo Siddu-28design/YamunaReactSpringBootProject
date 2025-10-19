@@ -22,7 +22,7 @@ stages:
               backendServiceArm: '$(AZURE_ARM)'
               backendAzureRmStorageAccountName: 'yamuna88351'
               backendAzureRmContainerName: 'tfstate'
-              backendAzureRmKey: 'terraform.tfstate'
+              backendAzureRmKey: 'vm.tfstate'
 
           - task: TerraformTask@5
             inputs:
