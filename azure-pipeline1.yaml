@@ -39,6 +39,7 @@ stages:
               environmentServiceNameAzureRM: '$(AZURE_ARM)'
 
           - script: |
+              cd $(TF_WORKING_DIR)
               mkdir -p $(Pipeline.Workspace)/shared/ansible
               terraform output -raw ansible_inventory > $(Pipeline.Workspace)/shared/ansible/inventory.ini
               echo "Generated inventory:"
