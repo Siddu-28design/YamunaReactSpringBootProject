@@ -1,0 +1,58 @@
+trigger: none
+
+pool:
+  name: Newpool
+
+variables:
+  TF_WORKING_DIR: 'virtualMachine'
+  AZURE_ARM: 'yamunaARM'
+
+stages:
+  - stage: infra
+    jobs:
+      - job: terraformJob
+        displayName: "Provision VM with Terraform"
+        steps:
+          - checkout: self
+          - task: TerraformTask@5
+            inputs:
+              provider: 'azurerm'
+              command: 'init'
+              workingDirectory: '$(TF_WORKING_DIR)'
+              backendServiceArm: '$(AZURE_ARM)'
+              backendAzureRmStorageAccountName: 'yamuna88351'
+              backendAzureRmContainerName: 'tfstate'
+              backendAzureRmKey: 'terraform.tfstate'
+
+          - task: TerraformTask@5
+            inputs:
+              provider: 'azurerm'
+              command: 'plan'
+              workingDirectory: '$(TF_WORKING_DIR)'
+              environmentServiceNameAzureRM: '$(AZURE_ARM)'
+
+          - task: TerraformTask@5
+            inputs:
+              provider: 'azurerm'
+              command: 'apply'
+              workingDirectory: '$(TF_WORKING_DIR)'
+              environmentServiceNameAzureRM: '$(AZURE_ARM)'
+
+          - script: |
+              cd $(TF_WORKING_DIR)
+              mkdir -p /home/vm1/shared/ansible
+              terraform output -raw ansible_inventory > /home/vm1/shared/ansible/inventory.ini
+              ls
+
+  - stage: config
+    dependsOn: infra
+    jobs:
+      - job: ansibleJob
+        displayName: "Configure VMs with Ansible"
+        steps:
+          - checkout: self
+
+          - script: |
+              export ANSIBLE_HOST_KEY_CHECKING=False
+              ansible-playbook -i /home/vm1/shared/ansible/inventory.ini ansible/playbook.yml
+            displayName: "Run Ansible Playbook"   
