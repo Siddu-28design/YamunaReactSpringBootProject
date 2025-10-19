@@ -26,8 +26,7 @@ resource "azurerm_key_vault" "kv" {
   resource_group_name         = data.azurerm_resource_group.rg.name
   tenant_id                   = var.tenant_id
   sku_name                    = var.sku_name
-  soft_delete_enabled         = var.soft_delete_enabled
-
+  
   # Optional access policies example
   access_policy {
     tenant_id = var.tenant_id
