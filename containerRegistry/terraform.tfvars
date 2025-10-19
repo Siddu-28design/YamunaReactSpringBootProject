@@ -1,4 +1,4 @@
-resource_group_name = "yamun:aRG"
+resource_group_name = "yamunaRG"
 location = "Central India"
 container_registry_name = "yamunaACR"
 georeplication_location = "Central India"
