@@ -1,5 +1,5 @@
 variable "resource_group_name" {
-  description = "Name of the resource group to create the Key Vault in"
+  description = "Name of the resource group containing the Key Vault"
   type        = string
 }
 
@@ -20,26 +20,27 @@ variable "tenant_id" {
 }
 
 variable "sku_name" {
-  description = "SKU for Key Vault"
+  description = "SKU for the Key Vault (standard or premium)"
   type        = string
   default     = "standard"
 }
 
-
+# The following variables are not used by this code
+# but can be kept if you plan to extend with storage backend
 variable "container_name" {
-  description = "Container name"
+  description = "Container name (for backend)"
   type        = string
+  default     = ""
 }
 
 variable "storage_account_name" {
-  description = "storage account name"
+  description = "Storage account name (for backend)"
   type        = string
+  default     = ""
 }
 
 variable "key" {
-  description = "statefile name"
+  description = "Statefile name (for backend)"
   type        = string
+  default     = ""
 }
-
-
-
