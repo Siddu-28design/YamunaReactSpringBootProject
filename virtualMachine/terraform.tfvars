@@ -23,6 +23,6 @@ image = {
 }
 
 vmname_linux = "VM1"
-computer_name = "vm_com_name"
+computer_name = "vm1"
 admin_user = "yamuna"
 admin_pass = "Yamuna@123"
