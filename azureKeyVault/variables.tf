@@ -25,11 +25,6 @@ variable "sku_name" {
   default     = "standard"
 }
 
-variable "soft_delete_enabled" {
-  description = "Enable soft delete for Key Vault"
-  type        = bool
-  default     = true
-}
 
 variable "container_name" {
   description = "Container name"
