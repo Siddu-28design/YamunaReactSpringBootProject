@@ -21,7 +21,9 @@ stages:
               command: 'init'
               workingDirectory: '$(TF_WORKING_DIR)'
               backendServiceArm: '$(AZURE_ARM)'
-
+              backendAzureRmStorageAccountName: 'yamuna88351'
+              backendAzureRmContainerName: 'tfstate'
+              backendAzureRmKey: 'terraform.tfstate'   
           - task: TerraformTask@5
             inputs:
               provider: 'azurerm'
