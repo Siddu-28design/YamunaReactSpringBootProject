@@ -53,18 +53,8 @@ variable "ipconfigname" {
   type        = string
 }
 
-variable "vmname" {
-  description = "Virtual Machine name"
-  type        = string
-}
-
 variable "size" {
   description = "VM Size"
-  type        = string
-}
-
-variable "admin_username" {
-  description = "Admin username for VM"
   type        = string
 }
 
@@ -99,24 +89,6 @@ variable "admin_pass" {
   description = "Linux admin password"
   type        = string
   sensitive   = true
-}
-
-
-variable "storage_account_name" {
-  description = "storage_account_name"
-  type        = string
-}
-
-
-variable "container_name" {
-  description = "container_name"
-  type        = string
-}
-
-
-variable "key" {
-  description = "key"
-  type        = string
 }
 
 
