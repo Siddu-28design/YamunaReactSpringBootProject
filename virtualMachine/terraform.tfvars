@@ -13,10 +13,7 @@ allocationMethod = "Static"
 nsg_name     = "nsg_yamuna"
 nic_name     = "nic_yamuna"
 ipconfigname = "ipname1"
-
-vmname         = "vm1"
 size           = "Standard_D2ads_v5"
-admin_username = "azureuser"
 
 image = {
   publisher = "Canonical"
@@ -29,6 +26,3 @@ vmname_linux = "VM1"
 computer_name = "vm_com_name"
 admin_user = "yamuna"
 admin_pass = "Yamuna@123"
-storage_account_name = "yamunaStorage"
-container_name = "yamunaContainer"
-key = "terraform.tfstate"
