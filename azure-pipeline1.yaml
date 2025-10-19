@@ -41,7 +41,8 @@ stages:
           - script: |
               mkdir -p $(Pipeline.Workspace)/shared/ansible
               terraform output -raw ansible_inventory > $(Pipeline.Workspace)/shared/ansible/inventory.ini
-              ls $(Pipeline.Workspace)/shared/ansible
+              echo "Generated inventory:"
+              cat $(Pipeline.Workspace)/shared/ansible/inventory.ini
             displayName: "Generate Ansible inventory"
 
 
