@@ -35,13 +35,11 @@ resource "azurerm_key_vault" "kv" {
       "get",
       "list",
       "create",
-      "delete"
-    ]
+      ]
     secret_permissions = [
       "get",
       "list",
       "set",
-      "delete"
     ]
   }
 }
