@@ -31,3 +31,20 @@ variable "soft_delete_enabled" {
   default     = true
 }
 
+variable "container_name" {
+  description = "Container name"
+  type        = string
+}
+
+variable "storage_account_name" {
+  description = "storage account name"
+  type        = string
+}
+
+variable "key" {
+  description = "statefile name"
+  type        = string
+}
+
+
+
