@@ -6,4 +6,4 @@ sku_name            = "standard"
 soft_delete_enabled = true
 storage_account_name = "yamuna88351"
 key = "terraform.tfstate"
-tfstate = "tfstate"
+container_name = "tfstate"
