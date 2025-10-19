@@ -39,10 +39,11 @@ stages:
               environmentServiceNameAzureRM: '$(AZURE_ARM)'
 
           - script: |
-              cd $(TF_WORKING_DIR)
-              mkdir -p /home/vm1/shared/ansible
-              terraform output -raw ansible_inventory > /home/vm1/shared/ansible/inventory.ini
-              ls
+              mkdir -p $(Pipeline.Workspace)/shared/ansible
+              terraform output -raw ansible_inventory > $(Pipeline.Workspace)/shared/ansible/inventory.ini
+              ls $(Pipeline.Workspace)/shared/ansible
+            displayName: "Generate Ansible inventory"
+
 
   - stage: config
     dependsOn: infra
@@ -54,5 +55,5 @@ stages:
 
           - script: |
               export ANSIBLE_HOST_KEY_CHECKING=False
-              ansible-playbook -i /home/vm1/shared/ansible/inventory.ini ansible/playbook.yml
+              ansible-playbook -i $(Pipeline.Workspace)/shared/ansible/inventory.ini ansible/playbook.yml
             displayName: "Run Ansible Playbook"   
