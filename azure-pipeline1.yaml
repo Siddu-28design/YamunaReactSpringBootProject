@@ -38,24 +38,24 @@ stages:
               workingDirectory: '$(TF_WORKING_DIR)'
               environmentServiceNameAzureRM: '$(AZURE_ARM)'
 
-          - script: |
-              cd $(TF_WORKING_DIR)
-              mkdir -p $(Pipeline.Workspace)/shared/ansible
-              terraform output -raw ansible_inventory > $(Pipeline.Workspace)/shared/ansible/inventory.ini
-              echo "Generated inventory:"
-              cat $(Pipeline.Workspace)/shared/ansible/inventory.ini
-            displayName: "Generate Ansible inventory"
+  #         - script: |
+  #             cd $(TF_WORKING_DIR)
+  #             mkdir -p $(Pipeline.Workspace)/shared/ansible
+  #             terraform output -raw ansible_inventory > $(Pipeline.Workspace)/shared/ansible/inventory.ini
+  #             echo "Generated inventory:"
+  #             cat $(Pipeline.Workspace)/shared/ansible/inventory.ini
+  #           displayName: "Generate Ansible inventory"
 
 
-  - stage: config
-    dependsOn: infra
-    jobs:
-      - job: ansibleJob
-        displayName: "Configure VMs with Ansible"
-        steps:
-          - checkout: self
+  # - stage: config
+  #   dependsOn: infra
+  #   jobs:
+  #     - job: ansibleJob
+  #       displayName: "Configure VMs with Ansible"
+  #       steps:
+  #         - checkout: self
 
-          - script: |
-              export ANSIBLE_HOST_KEY_CHECKING=False
-              ansible-playbook -i $(Pipeline.Workspace)/shared/ansible/inventory.ini ansible/playbook.yml
-            displayName: "Run Ansible Playbook"   
+  #         - script: |
+  #             export ANSIBLE_HOST_KEY_CHECKING=False
+  #             ansible-playbook -i $(Pipeline.Workspace)/shared/ansible/inventory.ini ansible/playbook.yml
+  #           displayName: "Run Ansible Playbook"   
