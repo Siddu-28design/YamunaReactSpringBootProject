@@ -1,5 +1,5 @@
 ---
-- name: Setup DevOps Environment (Java, Maven, Docker, Kubernetes)
+- name: Setup DevOps Environment (Java, Maven, Node.js, Docker, Kubernetes)
   hosts: web
   become: yes
   tasks:
@@ -22,7 +22,7 @@
     - name: Verify Java installation
       command: java -version
       register: java_output
-      ignore_errors: yes
+      ignore_errors: true
 
     - debug:
         msg: "{{ java_output.stderr_lines }}"
@@ -38,10 +38,47 @@
     - name: Verify Maven installation
       command: mvn -version
       register: mvn_output
-      ignore_errors: yes
+      ignore_errors: true
 
     - debug:
         msg: "{{ mvn_output.stdout_lines }}"
+
+    # ------------------------------
+    # Install Node.js and npm
+    # ------------------------------
+    - name: Check if Node.js is already installed
+      ansible.builtin.command: node -v
+      register: node_check
+      ignore_errors: true
+
+    - name: Add Node.js 18.x repository (only if not installed)
+      ansible.builtin.shell: |
+        curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
+      when: node_check.rc != 0
+      args:
+        warn: false
+
+    - name: Install Node.js and npm
+      ansible.builtin.apt:
+        name: nodejs
+        state: present
+        update_cache: yes
+
+    - name: Verify Node.js installation
+      ansible.builtin.command: node -v
+      register: node_output
+      ignore_errors: true
+
+    - name: Verify npm installation
+      ansible.builtin.command: npm -v
+      register: npm_output
+      ignore_errors: true
+
+    - name: Display Node.js and npm versions
+      ansible.builtin.debug:
+        msg:
+          - "Node.js version: {{ node_output.stdout }}"
+          - "npm version: {{ npm_output.stdout }}"
 
     # ------------------------------
     # Install Docker
@@ -119,6 +156,8 @@
       shell: |
         echo "Java version:"; java -version
         echo "Maven version:"; mvn -version
+        echo "Node.js version:"; node -v
+        echo "npm version:"; npm -v
         echo "Docker version:"; docker --version
         echo "Kubelet version:"; kubelet --version
         echo "Kubectl version:"; kubectl version --client
