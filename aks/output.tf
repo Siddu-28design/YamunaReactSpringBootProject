@@ -14,10 +14,3 @@ output "kube_config" {
   sensitive   = true
 }
 
-output "ingress_namespace" {
-  value = kubernetes_namespace.ingress.metadata[0].name
-}
-
-output "ingress_loadbalancer_ip" {
-  value = helm_release.nginx_ingress.status
-}
