@@ -28,9 +28,3 @@ variable "kubernetes_version" {
   type        = string
 }
 
-variable "tags" {
-  description = "Map of tags for resources."
-  type        = map(string)
-  
-}
-
