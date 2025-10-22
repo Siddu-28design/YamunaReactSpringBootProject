@@ -5,7 +5,7 @@ pool:
   
 
 variables:
-  TF_WORKING_DIR: 'azureKeyVault'
+  TF_WORKING_DIR: 'aks'
   AZURE_ARM: 'yamunaARM'
 
 stages:
