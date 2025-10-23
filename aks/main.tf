@@ -11,7 +11,7 @@ resource "azurerm_resource_group" "aks_rg" {
 # ---------------------------
 resource "azurerm_virtual_network" "aks_vnet" {
   name                = "${var.prefix}-vnet"
-  address_space       = ["10.15.0.0/16"]
+  address_space       = ["10.20.0.0/16"]
   location            = var.location
   resource_group_name = azurerm_resource_group.aks_rg.name
 }
@@ -20,7 +20,7 @@ resource "azurerm_subnet" "aks_subnet" {
   name                 = "${var.prefix}-subnet"
   resource_group_name  = azurerm_resource_group.aks_rg.name
   virtual_network_name = azurerm_virtual_network.aks_vnet.name
-  address_prefixes     = ["10.15.1.0/24"]
+  address_prefixes     = ["10.20.1.0/24"]
 }
 
 # ---------------------------
