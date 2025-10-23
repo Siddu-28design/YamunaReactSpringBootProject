@@ -1,7 +1,10 @@
 trigger: none
 
 pool:
-  name: 'yamunaselfhosted'
+  name: 'Newpool'
+  demands:
+    - Agent.Name -equals yamunaselfhosted
+
   
 
 variables:
